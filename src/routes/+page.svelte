@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Logo from '#lib/components/Logo.svelte';
+	import Hero from '#lib/components/home/Hero.svelte';
 
 	let { data } = $props();
 
@@ -68,40 +69,22 @@
 </header>
 
 <main class="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-4 pb-16">
-	<section class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_260px]">
-		<div
-			class="relative flex flex-col justify-between gap-6 overflow-hidden border border-tinta bg-white p-8 sm:p-12"
-		>
-			<div class="flex flex-col gap-3.5">
-				<span class="self-start selo">MODELOS PRONTOS PARA PERSONALIZAR</span>
-				<h1
-					class="max-w-xl font-display text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl"
+	<Hero />
+
+	<section id="como-funciona" class="grid gap-3 sm:grid-cols-3" aria-label="Como funciona">
+		{#each passos as p (p.n)}
+			<div class="flex gap-3 bg-white p-5">
+				<span
+					class="flex size-7 shrink-0 items-center justify-center bg-tinta text-sm font-bold text-white"
 				>
-					Escolha o modelo. A gente deixa com a cara do seu negócio.
-				</h1>
-				<p class="max-w-lg text-neutral-600">
-					Veja cada site funcionando, escolha o seu, preencha o pedido e acompanhe tudo pelo chat
-					com a secretaria.
-				</p>
-			</div>
-			<a href="#modelos" class="btn-primario self-start">Ver os modelos</a>
-		</div>
-		<div class="flex flex-col gap-3 bg-white p-5">
-			<p class="text-sm font-bold">Como funciona</p>
-			{#each passos as p (p.n)}
-				<div class="flex gap-3">
-					<span
-						class="flex size-6 shrink-0 items-center justify-center bg-tinta text-xs font-bold text-white"
-					>
-						{p.n}
-					</span>
-					<div>
-						<p class="text-[13px] font-semibold">{p.t}</p>
-						<p class="text-xs text-neutral-600">{p.d}</p>
-					</div>
+					{p.n}
+				</span>
+				<div>
+					<p class="text-sm font-semibold">{p.t}</p>
+					<p class="text-xs text-neutral-600">{p.d}</p>
 				</div>
-			{/each}
-		</div>
+			</div>
+		{/each}
 	</section>
 
 	<section id="modelos" class="flex flex-col gap-3">
