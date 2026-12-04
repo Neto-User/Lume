@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  Modelo: Energia Eólica (esqueleto inicial)
+  Cada modelo é uma pasta em static/previews/<slug>/ com index.html, style.css e imagens.
+  Troque os marcadores [NOME DA EMPRESA], [WHATSAPP] e a variável --cor ao fazer o site do cliente.
+-->
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>[NOME DA EMPRESA] — Energia limpa</title>
+		<style>
+			:root { --cor: #111; --fundo: #0b0b0b; }
+			* { box-sizing: border-box; margin: 0; }
+			body { font-family: system-ui, sans-serif; background: var(--fundo); color: #fff; }
+			header { display: flex; justify-content: space-between; padding: 24px 6vw; font-weight: 700; }
+			.hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 0 6vw; }
+			.hero h1 { font-size: clamp(40px, 8vw, 96px); line-height: 1; letter-spacing: -0.03em; max-width: 12ch; }
+			.hero h1 span { display: inline-block; opacity: 0; transform: translateY(40px); }
+			.cta { align-self: flex-start; background: #fff; color: #111; padding: 16px 28px; font-weight: 700; text-decoration: none; }
+			.secao { padding: 96px 6vw; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+			.card { border: 1px solid #333; padding: 28px; min-height: 180px; }
+			.revelar { opacity: 0; transform: translateY(24px); }
+			@media (prefers-reduced-motion: no-preference) {
+				.hero h1 span { animation: subir 0.8s cubic-bezier(.2,.7,.2,1) forwards; }
+				.revelar { transition: opacity .7s, transform .7s; }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.hero h1 span, .revelar { opacity: 1; transform: none; }
+			}
+			.revelar.visivel { opacity: 1; transform: none; }
+			@keyframes subir { to { opacity: 1; transform: none; } }
+		</style>
+	</head>
+	<body>
+		<header><span>[NOME DA EMPRESA]</span><span>Sobre · Projetos · Contato</span></header>
+		<section class="hero">
+			<h1 id="titulo">Energia limpa que move a sua região.</h1>
+			<a class="cta" href="https://wa.me/[WHATSAPP]">Falar com a equipe</a>
+		</section>
+		<section class="secao">
+			<div class="card revelar">Serviço 1</div>
+			<div class="card revelar">Serviço 2</div>
+			<div class="card revelar">Serviço 3</div>
+		</section>
+		<script>
+			// Título entra palavra por palavra
+			const h1 = document.getElementById('titulo');
+			h1.innerHTML = h1.textContent
+				.split(' ')
+				.map((p, i) => `<span style="animation-delay:${i * 90}ms">${p}</span>`)
+				.join(' ');
+			// Seções aparecem ao rolar
+			const io = new IntersectionObserver((itens) => {
+				for (const i of itens) if (i.isIntersecting) { i.target.classList.add('visivel'); io.unobserve(i.target); }
+			}, { threshold: 0.2 });
+			document.querySelectorAll('.revelar').forEach((el, i) => { el.style.transitionDelay = `${i * 120}ms`; io.observe(el); });
+		</script>
+	</body>
+</html>

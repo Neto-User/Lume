@@ -1,0 +1,114 @@
+// Lume — vitrine de modelos de site.
+// Banco: PostgreSQL no Neon. A URL fica em prisma.config.ts (Prisma 7).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/lib/server/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Um modelo do catálogo. O HTML do modelo NÃO fica no banco:
+/// ele mora em static/previews/<slug>/index.html e o banco guarda só os metadados.
+model Modelo {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  nome          String
+  categoria     String
+  descricao     String
+  /// Em centavos para evitar erro de arredondamento. Null = "sob consulta".
+  precoCentavos Int?
+  prazoDias     Int?
+  /// Selo opcional no card: "NOVO", "POPULAR"…
+  selo          String?
+  /// Caminho da miniatura dentro de /static (ex.: /modelos/energia-eolica/thumb.webp)
+  miniatura     String?
+  ativo         Boolean  @default(true)
+  ordem         Int      @default(0)
+  criadoEm      DateTime @default(now())
+  atualizadoEm  DateTime @updatedAt
+
+  pedidos Pedido[]
+
+  @@index([ativo, ordem])
+}
+
+enum StatusPedido {
+  NOVO
+  EM_ANALISE
+  AGUARDANDO_MATERIAL
+  EM_PRODUCAO
+  ENTREGUE
+  CANCELADO
+}
+
+enum Plano {
+  BASICO
+  COMPLETO
+  PREMIUM
+}
+
+model Pedido {
+  id           String       @id @default(cuid())
+  /// Número curto e legível para a secretaria e o cliente (#0001).
+  numero       Int          @unique @default(autoincrement())
+  /// Segredo do link do cliente (/pedido/<token>). O cliente não tem conta:
+  /// quem tem o link acompanha o pedido e conversa no chat.
+  token        String       @unique
+  status       StatusPedido @default(NOVO)
+  plano        Plano        @default(COMPLETO)
+
+  modeloId     String
+  modelo       Modelo       @relation(fields: [modeloId], references: [id])
+
+  nome         String
+  whatsapp     String
+  email        String?
+  cidade       String?
+  empresa      String
+  ramo         String?
+  temDominio   Boolean      @default(false)
+  prazoDesejado String?
+  briefing     String
+  corPrincipal String?
+  adicionais   String[]
+
+  /// Checklist interno da secretaria (dados conferidos, logo ok, valor combinado…).
+  checklist    Json         @default("{}")
+
+  criadoEm     DateTime     @default(now())
+  atualizadoEm DateTime     @updatedAt
+
+  mensagens Mensagem[]
+
+  @@index([status, criadoEm])
+}
+
+enum Autor {
+  CLIENTE
+  ADMIN
+}
+
+model Mensagem {
+  id       String    @id @default(cuid())
+  pedidoId String
+  pedido   Pedido    @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  autor    Autor
+  texto    String
+  /// Quando o outro lado leu. Null = não lida.
+  lidaEm   DateTime?
+  criadaEm DateTime  @default(now())
+
+  @@index([pedidoId, criadaEm])
+}
+
+/// Quem acessa o painel (a secretaria e você).
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  nome      String
+  senhaHash String
+  criadoEm  DateTime @default(now())
+}

@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+/* Paleta Lume: preto no branco, um único acento vermelho para preço, selos e alertas. */
+@theme {
+	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
+	--color-tinta: #111111;
+	--color-papel: #f4f4f4;
+	--color-linha: #e5e5e5;
+	--color-acento: #d4231a;
+	--color-ok: #2f7a3e;
+}
+
+@layer base {
+	body {
+		@apply bg-papel font-sans text-tinta antialiased;
+	}
+	a {
+		@apply transition-colors;
+	}
+}
+
+@utility btn {
+	@apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 px-5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primario {
+	@apply btn bg-tinta text-white hover:bg-black/80;
+}
+@utility btn-secundario {
+	@apply btn border border-tinta bg-white hover:bg-papel;
+}
+@utility campo {
+	@apply w-full border-neutral-400 text-sm focus:border-tinta focus:ring-tinta;
+}
+@utility rotulo {
+	@apply flex flex-col gap-1.5 text-[13px] font-semibold;
+}
+@utility selo {
+	@apply bg-acento px-2 py-0.5 text-[11px] font-bold text-white;
+}
