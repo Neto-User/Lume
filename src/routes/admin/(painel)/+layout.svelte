@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import Logo from '#lib/components/Logo.svelte';
 
 	let { data, children } = $props();
 
@@ -12,12 +13,8 @@
 		class="flex max-w-full shrink-0 grow basis-56 flex-col gap-1 bg-tinta py-5 text-white md:grow-0"
 	>
 		<div class="mb-2 flex items-center gap-2.5 border-b border-neutral-800 px-5 pb-5">
-			<span
-				class="flex size-8 items-center justify-center bg-white font-display font-bold text-tinta"
-			>
-				L
-			</span>
-			<span class="font-display font-bold">Painel<span class="text-acento">.</span></span>
+			<Logo href="/admin" variante="escuro" tamanho={34} />
+			<span class="text-xs font-semibold tracking-widest text-neutral-400 uppercase">painel</span>
 		</div>
 		{#each menu as item (item.href)}
 			{@const ativo =
