@@ -20,6 +20,7 @@ const modelos = [
 		descricao:
 			'Página única para empresas de energia: apresentação, projetos, números da operação e contato.',
 		selo: 'NOVO',
+		miniatura: '/previews/energia-eolica/thumb.webp',
 		ordem: 1
 	}
 ];
