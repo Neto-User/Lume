@@ -11,18 +11,19 @@
 		soSimbolo = false
 	}: {
 		href?: string;
-		/** "claro" para fundo branco, "escuro" para fundo preto */
-		variante?: 'claro' | 'escuro';
+		/** "claro" = fundo branco, "offwhite" = fundo #F4F2EC, "escuro" = fundo preto */
+		variante?: 'claro' | 'offwhite' | 'escuro';
 		/** Altura do símbolo em px; o nome acompanha a proporção */
 		tamanho?: number;
 		soSimbolo?: boolean;
 	} = $props();
 
-	const cores = $derived(
-		variante === 'escuro'
-			? { tinta: '#FFFFFF', gelo: '#2B3B45', fundo: '#0A0A0A' }
-			: { tinta: '#0A0A0A', gelo: '#CFE3EE', fundo: '#FFFFFF' }
-	);
+	const paletas = {
+		claro: { tinta: '#0A0A0A', gelo: '#CFE3EE', fundo: '#FFFFFF' },
+		offwhite: { tinta: '#0A0A0A', gelo: '#C5DCE8', fundo: '#F4F2EC' },
+		escuro: { tinta: '#FFFFFF', gelo: '#2B3B45', fundo: '#0A0A0A' }
+	};
+	const cores = $derived(paletas[variante]);
 	const fonte = $derived(Math.round(tamanho * 0.62));
 </script>
 

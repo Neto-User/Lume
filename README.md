@@ -96,11 +96,14 @@ A logo é o rinoceronte na Antártida: os dois chifres são a ponta do iceberg, 
 submersa e o olho é o cursor ▮ (parado, sem piscar).
 
 - No app: `<Logo />` em `src/lib/components/Logo.svelte`
-  (props: `variante="claro" | "escuro"`, `tamanho` em px, `soSimbolo`)
-- Arquivos em `static/brand/`: `lume-simbolo.svg`, `lume-simbolo-escuro.svg`, `lume-icone.svg`
-  e PNGs do ícone em 16, 32, 64, 192 e 512 px + `apple-touch-icon.png` (180 px)
+  (props: `variante="claro" | "offwhite" | "escuro"`, `tamanho` em px, `soSimbolo`)
+- Arquivos em `static/brand/`:
+  - fundo transparente: `lume-simbolo.svg`
+  - fundo preto: `lume-simbolo-escuro.svg`, `lume-icone.svg`, `icone-{16,32,64,192,512}.png`, `apple-touch-icon.png`
+  - fundo off-white (`#F4F2EC`): `lume-simbolo-offwhite.svg`, `lume-icone-offwhite.svg`,
+    `icone-offwhite-{16,32,64,192,512}.png`, `apple-touch-icon-offwhite.png`
 - Favicon: `static/favicon.ico` (16/32/64) e `static/favicon.svg`
-- Cores: tinta `#0A0A0A`, papel `#FFFFFF`, gelo `#CFE3EE` (escuro `#2B3B45`), cursor `#D4231A`
+- Cores: tinta `#0A0A0A`, papel `#FFFFFF`, off-white `#F4F2EC`, gelo `#CFE3EE` (no off-white `#C5DCE8`, no escuro `#2B3B45`), cursor `#D4231A`
 - Fonte do nome: JetBrains Mono 800
 
 ## Próximos passos
