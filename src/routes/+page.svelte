@@ -22,9 +22,6 @@
 		})
 	);
 
-	// O primeiro modelo com print vira o "site pronto" da hero.
-	const destaque = $derived(data.modelos.find((m) => m.miniatura) ?? data.modelos[0]);
-
 	const passos = [
 		{ n: '1', t: 'Escolha o modelo', d: 'Veja funcionando antes' },
 		{ n: '2', t: 'Preencha o pedido', d: 'Logo, cores, textos, prazo' },
@@ -72,11 +69,7 @@
 </header>
 
 <main class="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-4 pb-16">
-	<Hero
-		imagemPronta={destaque?.miniatura ?? '/previews/energia-eolica/thumb.webp'}
-		modeloSlug={destaque?.slug ?? 'energia-eolica'}
-		modeloNome={destaque?.nome ?? 'Energia Eólica'}
-	/>
+	<Hero />
 
 	<section id="como-funciona" class="grid gap-3 sm:grid-cols-3" aria-label="Como funciona">
 		{#each passos as p (p.n)}

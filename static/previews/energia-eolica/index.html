@@ -1,9 +1,8 @@
 <!doctype html>
 <!--
-  Modelo: Energia Eólica
-  Cada modelo é uma pasta em static/previews/<slug>/ com index.html, imagens e (opcional) style.css.
+  Modelo: Energia Eólica (esqueleto inicial)
+  Cada modelo é uma pasta em static/previews/<slug>/ com index.html, style.css e imagens.
   Troque os marcadores [NOME DA EMPRESA], [WHATSAPP] e a variável --cor ao fazer o site do cliente.
-  A foto do topo é img/hero.webp (se não existir, aparece um bloco escuro no lugar).
 -->
 <html lang="pt-BR">
 	<head>
@@ -11,59 +10,51 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>[NOME DA EMPRESA] — Energia limpa</title>
 		<style>
-			:root { --cor: #ffffff; --fundo: #0b0b0b; --linha: #333; }
+			:root { --cor: #111; --fundo: #0b0b0b; }
 			* { box-sizing: border-box; margin: 0; }
-			body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--fundo); color: #fff; }
-			a { color: inherit; }
-			header { display: flex; justify-content: space-between; align-items: center; padding: 28px 6vw; font-weight: 700; font-size: 15px; }
-			header nav { display: flex; gap: 20px; font-size: 14px; }
-			.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6vw; align-items: center; padding: 40px 6vw 0; min-height: 52vh; }
-			.hero h1 { font-size: clamp(36px, 6.2vw, 76px); line-height: 1.02; letter-spacing: -0.03em; }
-			.hero h1 span { display: inline-block; }
-			.cta { display: inline-block; margin-top: 32px; background: var(--cor); color: #111; padding: 16px 28px; font-weight: 700; text-decoration: none; }
-			.foto { aspect-ratio: 1 / 1.05; background: linear-gradient(160deg, #3a4a55, #141c22) center / cover; }
-			.servicos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 56px 6vw 80px; }
-			.card { border: 1px solid var(--linha); padding: 26px; min-height: 120px; }
-			.card h2 { font-size: 18px; margin-bottom: 8px; }
-			.card p { color: #aaa; font-size: 14px; line-height: 1.5; }
-			@media (max-width: 720px) { .hero, .servicos { grid-template-columns: 1fr; } header nav { display: none; } }
-			/* Animações só em telas grandes e para quem não pediu menos movimento */
-			@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-				.hero h1 span { opacity: 0; transform: translateY(40px); animation: subir 0.8s cubic-bezier(.2,.7,.2,1) forwards; }
-				.revelar { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
-				.revelar.visivel { opacity: 1; transform: none; }
+			body { font-family: system-ui, sans-serif; background: var(--fundo); color: #fff; }
+			header { display: flex; justify-content: space-between; padding: 24px 6vw; font-weight: 700; }
+			.hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 0 6vw; }
+			.hero h1 { font-size: clamp(40px, 8vw, 96px); line-height: 1; letter-spacing: -0.03em; max-width: 12ch; }
+			.hero h1 span { display: inline-block; opacity: 0; transform: translateY(40px); }
+			.cta { align-self: flex-start; background: #fff; color: #111; padding: 16px 28px; font-weight: 700; text-decoration: none; }
+			.secao { padding: 96px 6vw; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+			.card { border: 1px solid #333; padding: 28px; min-height: 180px; }
+			.revelar { opacity: 0; transform: translateY(24px); }
+			@media (prefers-reduced-motion: no-preference) {
+				.hero h1 span { animation: subir 0.8s cubic-bezier(.2,.7,.2,1) forwards; }
+				.revelar { transition: opacity .7s, transform .7s; }
 			}
+			@media (prefers-reduced-motion: reduce) {
+				.hero h1 span, .revelar { opacity: 1; transform: none; }
+			}
+			.revelar.visivel { opacity: 1; transform: none; }
 			@keyframes subir { to { opacity: 1; transform: none; } }
 		</style>
 	</head>
 	<body>
-		<header><span>[NOME DA EMPRESA]</span><nav><a href="#">Sobre</a><a href="#">Projetos</a><a href="#">Contato</a></nav></header>
+		<header><span>[NOME DA EMPRESA]</span><span>Sobre · Projetos · Contato</span></header>
 		<section class="hero">
-			<div>
-				<h1 id="titulo">Energia limpa que move a sua região.</h1>
-				<a class="cta" href="https://wa.me/[WHATSAPP]">Falar com a equipe</a>
-			</div>
-			<div class="foto" id="foto" role="img" aria-label="Parque eólico"></div>
+			<h1 id="titulo">Energia limpa que move a sua região.</h1>
+			<a class="cta" href="https://wa.me/[WHATSAPP]">Falar com a equipe</a>
 		</section>
-		<section class="servicos">
-			<div class="card revelar"><h2>Manutenção</h2><p>Inspeção e reparo de aerogeradores.</p></div>
-			<div class="card revelar"><h2>Projetos</h2><p>Estudo de vento e implantação.</p></div>
-			<div class="card revelar"><h2>Consultoria</h2><p>Licenças, viabilidade e operação.</p></div>
+		<section class="secao">
+			<div class="card revelar">Serviço 1</div>
+			<div class="card revelar">Serviço 2</div>
+			<div class="card revelar">Serviço 3</div>
 		</section>
 		<script>
-			// Usa img/hero.webp como foto quando existir
-			const img = new Image();
-			img.onload = () => (document.getElementById('foto').style.backgroundImage = 'url(img/hero.webp)');
-			img.src = 'img/hero.webp';
-
-			if (matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) {
-				const h1 = document.getElementById('titulo');
-				h1.innerHTML = h1.textContent.split(' ').map((p, i) => `<span style="animation-delay:${i * 90}ms">${p}</span>`).join(' ');
-				const io = new IntersectionObserver((itens) => {
-					for (const i of itens) if (i.isIntersecting) { i.target.classList.add('visivel'); io.unobserve(i.target); }
-				}, { threshold: 0.2 });
-				document.querySelectorAll('.revelar').forEach((el, i) => { el.style.transitionDelay = `${i * 120}ms`; io.observe(el); });
-			}
+			// Título entra palavra por palavra
+			const h1 = document.getElementById('titulo');
+			h1.innerHTML = h1.textContent
+				.split(' ')
+				.map((p, i) => `<span style="animation-delay:${i * 90}ms">${p}</span>`)
+				.join(' ');
+			// Seções aparecem ao rolar
+			const io = new IntersectionObserver((itens) => {
+				for (const i of itens) if (i.isIntersecting) { i.target.classList.add('visivel'); io.unobserve(i.target); }
+			}, { threshold: 0.2 });
+			document.querySelectorAll('.revelar').forEach((el, i) => { el.style.transitionDelay = `${i * 120}ms`; io.observe(el); });
 		</script>
 	</body>
 </html>

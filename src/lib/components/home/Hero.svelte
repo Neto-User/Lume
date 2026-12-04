@@ -1,79 +1,11 @@
 <!--
-  Hero "do rabisco ao site": um quadro branco com o rascunho de um site feito à caneta.
-  Ao rolar a página, o rabisco vira o modelo pronto (um print real do modelo), no mesmo lugar.
-  No canto, a ponta do iceberg da logo (os chifres do rinoceronte) com o balão "me conta sua ideia!".
+  Hero "do rabisco ao site": um quadro branco com o rascunho de um site feito à caneta e
+  anotações em vermelho. No canto, a ponta do iceberg da logo (os chifres do rinoceronte)
+  com o balão "me conta sua ideia!".
 
-  Movimento (só em telas a partir de 768px e para quem não pediu "reduzir movimento"):
-  - o traço se desenha UMA vez ao abrir;
-  - a troca rabisco → site acompanha a rolagem.
-  No celular tudo aparece parado; o botão "Ver pronto" faz a troca.
-
-  O rascunho foi desenhado em cima do print 1040×720 do modelo: cada caixa do rabisco cai
-  em cima da parte correspondente do site (logo, título, botão, foto, cards).
+  Movimento: o traço se desenha UMA vez ao abrir, só em telas a partir de 768px e para quem
+  não pediu "reduzir movimento". No celular tudo aparece parado.
 -->
-<script lang="ts">
-	import { onMount } from 'svelte';
-
-	let {
-		imagemPronta,
-		modeloSlug,
-		modeloNome
-	}: {
-		/** Print do modelo pronto, na proporção 1040×720 */
-		imagemPronta: string;
-		modeloSlug: string;
-		modeloNome: string;
-	} = $props();
-
-	let quadro: HTMLDivElement;
-	let telaGrande = $state(false);
-	let progressoRolagem = $state(0);
-	/** Quando a pessoa usa o botão, ele manda até ela rolar de novo. */
-	let forcado = $state<number | null>(null);
-	const p = $derived(forcado ?? (telaGrande ? progressoRolagem : 0));
-	const pronto = $derived(p > 0.5);
-
-	onMount(() => {
-		const midia = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
-		let pedido = 0;
-
-		const medir = () => {
-			pedido = 0;
-			const bruto = window.scrollY / ((quadro?.offsetHeight ?? 400) * 0.7);
-			// Encosta em 0 e 1 nas pontas para não ficar "quase pronto".
-			progressoRolagem = bruto < 0.04 ? 0 : bruto > 0.94 ? 1 : bruto;
-		};
-		const aoRolar = () => {
-			if (!telaGrande) return;
-			forcado = null;
-			if (!pedido) pedido = requestAnimationFrame(medir);
-		};
-		const aoMudarTela = () => {
-			telaGrande = midia.matches;
-			medir();
-		};
-
-		aoMudarTela();
-		midia.addEventListener('change', aoMudarTela);
-		window.addEventListener('scroll', aoRolar, { passive: true });
-		return () => {
-			midia.removeEventListener('change', aoMudarTela);
-			window.removeEventListener('scroll', aoRolar);
-			cancelAnimationFrame(pedido);
-		};
-	});
-
-	const alternar = () => (forcado = pronto ? 0 : 1);
-
-	// Área do "site" dentro do quadro (mesmo retângulo do SVG 720×480: x 40–560, y 40–400).
-	const area = {
-		esq: (40 / 720) * 100,
-		topo: (40 / 480) * 100,
-		larg: (520 / 720) * 100,
-		alt: (360 / 480) * 100
-	};
-</script>
-
 <section
 	class="quadro-branco relative overflow-hidden rounded-2xl border-2 border-tinta bg-white"
 	aria-labelledby="hero-titulo"
@@ -120,7 +52,7 @@
 		</div>
 
 		<div class="flex flex-col gap-3">
-			<div bind:this={quadro} class="relative -mx-2 aspect-[720/480] sm:mx-0">
+			<div class="relative -mx-2 aspect-[720/480] sm:mx-0">
 				<!-- 1. O rabisco do site -->
 				<svg class="absolute inset-0 size-full" viewBox="0 0 720 480" aria-hidden="true">
 					<g class="caneta-preta">
@@ -193,29 +125,7 @@
 					<text x="80" y="65" class="caneta" font-size="17">LOGO</text>
 				</svg>
 
-				<!-- 2. O site pronto, revelado da esquerda para a direita -->
-				<img
-					src={imagemPronta}
-					alt="Prévia do modelo {modeloNome}"
-					class="absolute object-cover"
-					style:left="{area.esq}%"
-					style:top="{area.topo}%"
-					style:width="{area.larg}%"
-					style:height="{area.alt}%"
-					style:clip-path="inset(0 {(1 - p) * 100}% 0 0)"
-					style:transition={forcado === null ? 'none' : 'clip-path 0.7s ease'}
-				/>
-				{#if p > 0.02 && p < 0.96}
-					<span
-						class="absolute w-1 -translate-x-1/2 rounded-full bg-acento"
-						style:left="{area.esq + area.larg * p}%"
-						style:top="{area.topo - 2}%"
-						style:height="{area.alt + 4}%"
-						aria-hidden="true"
-					></span>
-				{/if}
-
-				<!-- 3. Anotações e a ponta do iceberg, sempre por cima -->
+				<!-- 2. Anotações e a ponta do iceberg -->
 				<svg class="absolute inset-0 size-full" viewBox="0 0 720 480" aria-hidden="true">
 					<g class="caneta-vermelha">
 						<path
@@ -279,20 +189,9 @@
 				</svg>
 			</div>
 
-			<div class="flex flex-wrap items-center justify-between gap-3">
-				<p class="caneta text-xl text-neutral-600">
-					{#if pronto}pronto: {modeloNome}{:else if telaGrande}role a página e veja o rabisco virar
-						site ↓{:else}toque e veja o rabisco virar site{/if}
-				</p>
-				<div class="flex gap-2">
-					<button type="button" onclick={alternar} class="btn-secundario min-h-11 px-4">
-						{pronto ? 'Ver o rabisco' : 'Ver pronto'}
-					</button>
-					<a href="/modelos/{modeloSlug}" class="btn-secundario min-h-11 px-4 max-sm:hidden">
-						Abrir modelo
-					</a>
-				</div>
-			</div>
+			<p class="caneta text-xl text-neutral-600">
+				<a href="#modelos" class="hover:text-tinta">role a página e veja os modelos abaixo ↓</a>
+			</p>
 		</div>
 	</div>
 </section>
