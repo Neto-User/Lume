@@ -1,6 +1,6 @@
 <!--
   Marca do Lume: os chifres do rinoceronte são a ponta do iceberg (Antártida);
-  a cabeça fica submersa e o olho é o cursor ▮, que pisca.
+  a cabeça fica submersa e o olho é o cursor ▮.
   Arquivos para usar fora do app: static/brand/
 -->
 <script lang="ts">
@@ -44,7 +44,7 @@
 				stroke-linejoin="round"
 			/>
 		{/if}
-		<rect class="lume-cursor" x="118" y="138" width="14" height="22" fill="#D4231A" />
+		<rect x="118" y="138" width="14" height="22" fill="#D4231A" />
 	</svg>
 	{#if !soSimbolo}
 		<span
@@ -54,7 +54,7 @@
 			style:gap="{Math.max(1, fonte * 0.06)}px"
 		>
 			lume<span
-				class="lume-cursor inline-block bg-acento"
+				class="inline-block bg-acento"
 				style:width="{fonte * 0.36}px"
 				style:height="{fonte * 0.72}px"
 				style:margin-bottom="{fonte * 0.04}px"
@@ -62,17 +62,3 @@
 		</span>
 	{/if}
 </a>
-
-<style>
-	@media (prefers-reduced-motion: no-preference) {
-		.lume-cursor {
-			animation: piscar 1.1s steps(1) infinite;
-		}
-	}
-	@keyframes piscar {
-		50%,
-		100% {
-			opacity: 0;
-		}
-	}
-</style>

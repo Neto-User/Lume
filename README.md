@@ -93,7 +93,7 @@ Scripts úteis: `npm run check` (tipos), `npm run lint`, `npm run db:studio` (ve
 ## Marca
 
 A logo é o rinoceronte na Antártida: os dois chifres são a ponta do iceberg, a cabeça fica
-submersa e o olho é o cursor ▮ (que pisca, respeitando "reduzir movimento").
+submersa e o olho é o cursor ▮ (parado, sem piscar).
 
 - No app: `<Logo />` em `src/lib/components/Logo.svelte`
   (props: `variante="claro" | "escuro"`, `tamanho` em px, `soSimbolo`)
