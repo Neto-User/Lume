@@ -5,6 +5,7 @@
 @theme {
 	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 	--font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 	--color-tinta: #111111;
 	--color-papel: #f4f4f4;
 	--color-linha: #e5e5e5;

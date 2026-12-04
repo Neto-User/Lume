@@ -6,7 +6,7 @@
 <svelte:head><title>{page.status} — Lume</title></svelte:head>
 
 <main class="flex min-h-screen flex-col items-center justify-center gap-5 p-6 text-center">
-	<Logo />
+	<Logo tamanho={64} />
 	<p class="font-display text-7xl font-bold">{page.status}</p>
 	<p class="max-w-sm text-neutral-600">
 		{page.status === 404

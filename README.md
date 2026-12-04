@@ -90,6 +90,19 @@ Scripts úteis: `npm run check` (tipos), `npm run lint`, `npm run db:studio` (ve
 2. Use marcadores fáceis de trocar: `[NOME DA EMPRESA]`, `[WHATSAPP]` e a variável CSS `--cor`.
 3. Cadastre o modelo no banco (no `prisma/seed.ts` por enquanto, ou pelo `npm run db:studio`).
 
+## Marca
+
+A logo é o rinoceronte na Antártida: os dois chifres são a ponta do iceberg, a cabeça fica
+submersa e o olho é o cursor ▮ (que pisca, respeitando "reduzir movimento").
+
+- No app: `<Logo />` em `src/lib/components/Logo.svelte`
+  (props: `variante="claro" | "escuro"`, `tamanho` em px, `soSimbolo`)
+- Arquivos em `static/brand/`: `lume-simbolo.svg`, `lume-simbolo-escuro.svg`, `lume-icone.svg`
+  e PNGs do ícone em 16, 32, 64, 192 e 512 px + `apple-touch-icon.png` (180 px)
+- Favicon: `static/favicon.ico` (16/32/64) e `static/favicon.svg`
+- Cores: tinta `#0A0A0A`, papel `#FFFFFF`, gelo `#CFE3EE` (escuro `#2B3B45`), cursor `#D4231A`
+- Fonte do nome: JetBrains Mono 800
+
 ## Próximos passos
 
 - Upload de logo e fotos pelo chat (ex.: Cloudflare R2, como no Elevup)
